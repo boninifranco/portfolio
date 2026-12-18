@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  ::selection { @apply bg-accent text-cream; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .section-label {
+    @apply font-mono text-[11px] text-muted uppercase tracking-[.14em] flex items-center gap-3 mb-6;
+  }
+  .section-label::after { content: ''; @apply flex-1 h-px bg-stone; }
+
+  .btn {
+    @apply font-mono text-xs font-medium px-4 py-2 border-[1.5px] border-ink text-ink bg-transparent
+           inline-flex items-center gap-2 tracking-wide transition-transform duration-100
+           shadow-[3px_3px_0_0_#2A2A2A] hover:-translate-x-[1px] hover:-translate-y-[1px]
+           hover:shadow-[4px_4px_0_0_#2A2A2A] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+  .btn-accent { @apply bg-accent border-accent text-cream shadow-[3px_3px_0_0_#2A2A2A]; }
+
+  .tag { @apply font-mono text-[10.5px] px-2 py-[2px] border border-stone text-muted tracking-wide bg-cream; }
+
+  .card {
+    @apply bg-paper border-[1.5px] border-ink shadow-[4px_4px_0_0_#C8C4B8];
+  }
+}
